@@ -92,7 +92,7 @@ module GotCourts =
 
     let processResponse (rawJson: string): Result<JsonElement, GotCourtsError> =
         let doc = JsonDocument.Parse rawJson
-        eprintfn "GotCourts raw response: %s" rawJson  # MR added debug
+        eprintfn "GotCourts raw response: %s" rawJson  // MR added debug
         let success = (doc.RootElement.GetProperty "status").GetBoolean()
         let resp = doc.RootElement.GetProperty "response"
 
